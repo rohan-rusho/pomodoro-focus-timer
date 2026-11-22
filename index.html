@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Focus Timer — 25-Minute Focus Sessions That Actually Work</title>
+  <meta name="description" content="A clean Pomodoro focus timer. 25-minute focus sessions, 5-minute short breaks and 15-minute long breaks, with a round counter, custom times, and a sound + visual alert when time is up. Free, no sign-up." />
+  <meta name="keywords" content="pomodoro timer, focus timer, pomodoro technique, study timer, work timer" />
+  <meta name="author" content="Pomodoro Focus Timer" />
+  <meta name="theme-color" content="#14100c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pomodoro Focus Timer — 25-Minute Focus Sessions That Actually Work" />
+  <meta property="og:description" content="Focus 25, break 5, long break 15 — with a round counter, custom times, and an alert when time is up." />
+  <meta property="og:site_name" content="Pomodoro Focus Timer" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pomodoro Focus Timer — 25-Minute Focus Sessions That Actually Work" />
+  <meta name="twitter:description" content="Focus 25, break 5, long break 15 — with a round counter, custom times, and an alert when time is up." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Pomodoro Focus Timer — home">
+        <span class="logo-mark" aria-hidden="true">🍅</span>
+        Pomodoro <em>Timer</em>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#tool">Timer</a>
+        <a href="#how">How it works</a>
+      </nav>
+      <a class="nav-cta" href="#tool">Start focusing ⏱️</a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <a href="#tool">Timer</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="container hero-narrow">
+        <span class="eyebrow">Free · No sign-up · No distractions</span>
+        <h1>Focus for 25.<br /><span class="grad">Breathe for 5.</span></h1>
+        <p class="hero-sub">The Pomodoro technique, minus the clutter. One timer, three modes, and a gentle <strong>chime when time is up</strong> — so you can put your phone away and just work.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tool">⏱️ Start a focus session</a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+        <p class="hero-note">25 / 5 / 15 presets · Custom times · Round counter</p>
+      </div>
+    </section>
+
+    <!-- ============ Tool ============ -->
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The tool</span>
+          <h2>Your timer.</h2>
+          <p>Pick a mode, hit start, and stay with the task until the chime. Four focus rounds make a full set.</p>
+        </div>
+
+        <div class="tool-card reveal">
+          <div class="timer-wrap" id="timer-wrap">
+            <div class="timer-ring">
+              <svg viewBox="0 0 320 320" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffb03a" />
+                    <stop offset="1" stop-color="#ff6b35" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="160" cy="160" r="140" />
+                <circle class="ring-progress" id="ring-progress" cx="160" cy="160" r="140" />
+              </svg>
+              <div class="timer-face">
+                <span class="timer-mode-label" id="timer-mode-label">Focus</span>
+                <span class="timer-display" id="timer-display" aria-live="polite" role="timer">25:00</span>
+                <span class="timer-sub" id="timer-sub">Ready when you are</span>
+              </div>
+            </div>
+
+            <div class="finish-banner hidden" id="finish-banner" role="status" aria-live="polite"></div>
+
+            <div class="mode-row" role="group" aria-label="Timer mode">
+              <button class="chip-btn active" type="button" id="mode-focus" data-minutes="25" aria-pressed="true">🍅 Focus · 25 min</button>
+              <button class="chip-btn" type="button" id="mode-short" data-minutes="5" aria-pressed="false">☕ Short break · 5 min</button>
+              <button class="chip-btn" type="button" id="mode-long" data-minutes="15" aria-pressed="false">🌿 Long break · 15 min</button>
+            </div>
+
+            <div class="action-row" style="justify-content: center;">
+              <button class="btn btn-primary" id="start-pause-btn" type="button" style="flex: 0 1 240px;">▶ Start</button>
+              <button class="btn btn-ghost" id="reset-btn" type="button" style="flex: 0 1 160px;">↺ Reset</button>
+            </div>
+
+            <div class="rounds-row" aria-live="polite">
+              <span class="rounds-label">Focus rounds</span>
+              <span class="round-dot" id="round-1" aria-hidden="true"></span>
+              <span class="round-dot" id="round-2" aria-hidden="true"></span>
+              <span class="round-dot" id="round-3" aria-hidden="true"></span>
+              <span class="round-dot" id="round-4" aria-hidden="true"></span>
+              <span class="rounds-label" id="rounds-count">0 of 4 done</span>
+            </div>
+
+            <div class="custom-row">
+              <div>
+                <label class="field-label" for="custom-minutes">Custom minutes</label>
+                <input class="number-input" id="custom-minutes" type="number" min="1" max="180" step="1" value="25" inputmode="numeric" />
+              </div>
+              <button class="btn btn-ghost btn-sm" id="custom-apply-btn" type="button">Set custom time</button>
+            </div>
+
+            <div class="sound-row">
+              <button class="sound-toggle on" id="sound-toggle" type="button" aria-pressed="true">🔔 Sound alert: on</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ How it works ============ -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Dead simple</span>
+          <h2>How it works.</h2>
+          <p>Three steps between you and a focused afternoon.</p>
+        </div>
+        <div class="steps-grid reveal">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Pick a mode</h3>
+            <p>Focus for 25 minutes, take a 5-minute short break, or a 15-minute long break after four rounds. Or set your own time.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Work on one thing</h3>
+            <p>Hit start and stay with a single task until the chime. If something pops up, jot it down and keep going.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Rest, then repeat</h3>
+            <p>When the timer chimes, stop — even mid-sentence. Take the break properly, then start the next round fresh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a class="logo" href="#top" aria-label="Pomodoro Focus Timer — back to top">
+            <span class="logo-mark" aria-hidden="true">🍅</span>
+            Pomodoro <em>Timer</em>
+          </a>
+          <p>A clean Pomodoro timer for deep work. Free forever, no account, nothing to install.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#tool">Timer</a>
+          <a href="#how">How it works</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Pomodoro Focus Timer. One thing at a time. 🍅</span>
+        <span>25 focus · 5 break · 15 long break</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
