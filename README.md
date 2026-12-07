@@ -1,6 +1,7 @@
 # Pomodoro Focus Timer
 
-A clean Pomodoro timer for deep work. Focus for 25 minutes, take a 5-minute break, and a 15-minute long break after every four rounds — with a chime and a visual alert when time is up.
+A clean Pomodoro timer for deep work. Focus for 25 minutes, take a 5-minute break, and a 15-minute long break after every four rounds — with a chime and a visual  alert when time is up.
+Try it live: https://rohan-rusho.github.io/pomodoro-focus-timer/
 
 ## Features
 
